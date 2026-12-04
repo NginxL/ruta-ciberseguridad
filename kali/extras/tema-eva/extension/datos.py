@@ -131,6 +131,29 @@ def actualizaciones():
     return n
 
 
+def rama_de(d):
+    """Rama actual de un repositorio, leída de .git/HEAD.
+
+    A propósito NO se ejecuta git: esto corre solo, cada 30 segundos, sobre cualquier
+    carpeta que tenga un .git, y un repositorio ajeno puede traer en su configuración
+    programas que git ejecuta al consultar el estado (core.fsmonitor, filtros).
+    Leer un archivo de texto no ejecuta nada.
+    """
+    try:
+        git = d / ".git"
+        if git.is_file():   # árbol de trabajo o submódulo: «gitdir: <ruta>»
+            texto = git.read_text(encoding="utf-8", errors="replace").strip()
+            if not texto.startswith("gitdir:"):
+                return "?"
+            git = (d / texto[len("gitdir:"):].strip()).resolve()
+        cabeza = (git / "HEAD").read_text(encoding="utf-8", errors="replace").strip()
+    except OSError:
+        return "?"
+    if cabeza.startswith("ref:"):
+        return cabeza.rsplit("/", 1)[-1][:40] or "?"
+    return cabeza[:7] or "?"   # HEAD suelto: el inicio del commit
+
+
 def proyectos(maximo=5):
     vistos = []
     for raiz in (CASA, CASA / "Projects"):
@@ -142,13 +165,7 @@ def proyectos(maximo=5):
     salida = []
     for _, d in sorted(vistos, reverse=True)[:maximo]:
         if (d / ".git").exists():
-            rama = (correr(["git", "--no-optional-locks", "-C", str(d), "rev-parse", "--abbrev-ref", "HEAD"], 2) or "?").strip()
-            cambios = correr(["git", "--no-optional-locks", "-C", str(d), "status", "--porcelain", "-uno"], 3)
-            if cambios is None:
-                salida.append(linea(d.name, rama))
-            else:
-                n = len(cambios.splitlines())
-                salida.append(linea(d.name, f"{rama} · {n} cambios" if n else f"{rama} · limpio", "aviso" if n else "bien"))
+            salida.append(linea(d.name, rama_de(d)))
         else:
             salida.append(linea(d.name, "sin git"))
     return salida
