@@ -9,7 +9,7 @@ Si algo de acá te interesa, fijate si tiene un issue abierto y avisá que lo to
 - [x] Cargar el contenido de las seis fases en [`fases/`](fases/).
 - [ ] Que alguien que recién empieza recorra las fases y cuente dónde se trabó.
 - [ ] Probar `kali/provisionar.sh` y `blue-team/hardening/endurecer.sh` en una máquina virtual limpia, y corregir lo que aparezca.
-- [ ] Ver correr por primera vez la revisión automática de los pull requests (`.github/workflows/revision.yml`).
+- [x] Ver correr por primera vez la revisión automática de los pull requests (`.github/workflows/revision.yml`).
 
 ## Después
 
