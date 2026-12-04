@@ -1,0 +1,21 @@
+title: Ingreso por SSH con contraseña en un equipo que debería aceptar solo claves
+id: 61387133-4c71-443d-9a96-cac6d74fc8f7
+status: experimental
+description: Detecta ingresos por SSH autenticados con contraseña. Sirve en equipos donde ya se configuró el ingreso solo con clave pública; un ingreso con contraseña indica que la configuración cambió o que nunca se aplicó.
+references:
+    - https://man.openbsd.org/sshd_config#PasswordAuthentication
+author: Proyecto ruta-ciberseguridad
+date: 2026-12-04
+tags:
+    - attack.initial-access
+    - attack.t1078
+logsource:
+    product: linux
+    service: sshd
+detection:
+    keywords:
+        - 'Accepted password for'
+    condition: keywords
+falsepositives:
+    - Equipos donde el ingreso por contraseña sigue permitido a propósito
+level: low

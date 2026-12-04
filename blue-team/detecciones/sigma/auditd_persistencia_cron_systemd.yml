@@ -1,0 +1,26 @@
+title: Cambio en tareas programadas o servicios de systemd registrado por auditd
+id: 919b02f0-f490-4607-b90c-d5b35cf0a269
+status: experimental
+description: Detecta escrituras en /etc/crontab, /etc/cron.d, /var/spool/cron y /etc/systemd/system, los lugares más usados para persistir en Linux. Depende de las reglas de blue-team/detecciones/auditd, que marcan esos eventos con las claves cron y persistencia.
+references:
+    - https://github.com/SigmaHQ/sigma-specification
+author: Proyecto ruta-ciberseguridad
+date: 2026-12-04
+tags:
+    - attack.persistence
+    - attack.t1053.003
+    - attack.t1543.002
+logsource:
+    product: linux
+    service: auditd
+detection:
+    selection:
+        type: SYSCALL
+        key:
+            - cron
+            - persistencia
+    condition: selection
+falsepositives:
+    - Instalación o actualización de paquetes que traen servicios o tareas programadas
+    - Cambios hechos por quien administra el equipo (systemctl enable, crontab -e)
+level: medium

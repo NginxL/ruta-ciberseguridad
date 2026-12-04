@@ -1,0 +1,27 @@
+title: Cambio en cuentas, grupos o sudoers registrado por auditd
+id: 0c35e1f8-12ec-4cba-84ba-440a92d2bac4
+status: experimental
+description: Detecta escrituras o cambios de atributos en /etc/passwd, /etc/shadow, /etc/group, /etc/sudoers o /etc/sudoers.d. Depende de las reglas de blue-team/detecciones/auditd, que marcan esos eventos con las claves identidad y sudoers.
+references:
+    - https://github.com/SigmaHQ/sigma-specification
+author: Proyecto ruta-ciberseguridad
+date: 2026-12-04
+tags:
+    - attack.persistence
+    - attack.privilege-escalation
+    - attack.t1136.001
+    - attack.t1548.003
+logsource:
+    product: linux
+    service: auditd
+detection:
+    selection:
+        type: SYSCALL
+        key:
+            - identidad
+            - sudoers
+    condition: selection
+falsepositives:
+    - Alta, baja o cambio de contraseña de un usuario hechos por quien administra el equipo
+    - Instalación de paquetes que crean cuentas de servicio
+level: medium

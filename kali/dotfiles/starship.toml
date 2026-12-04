@@ -1,0 +1,115 @@
+# Prompt — Eva-Comando. Documentación: https://starship.rs/config/
+"$schema" = "https://starship.rs/config-schema.json"
+
+add_newline = false        # el .zshrc de Kali ya deja una línea en blanco
+command_timeout = 800
+palette = "eva"
+
+format = """
+$os$username$hostname$directory$git_branch$git_status$git_state$nodejs$python$rust$golang$docker_context$cmd_duration
+$sudo$jobs$character"""
+
+[palettes.eva]
+azul = "#ff7a1a"
+cian = "#ffb000"
+verde = "#8dfc7b"
+amarillo = "#ffd34d"
+rojo = "#ff4a3d"
+violeta = "#c586ff"
+gris = "#a39480"
+texto = "#f3e9dc"
+
+[os]
+disabled = false
+style = "azul"
+format = "[$symbol]($style) "
+[os.symbols]
+Kali = "\uf327"
+Debian = "\uf306"
+Linux = "\uf17c"
+
+[username]
+show_always = false        # solo aparece por SSH o como root
+style_user = "violeta"
+style_root = "bold rojo"
+format = "[$user]($style)"
+
+[hostname]
+ssh_only = true
+style = "violeta"
+format = "[@$hostname]($style) "
+
+[directory]
+style = "bold cian"
+truncation_length = 4
+truncate_to_repo = true
+read_only = " \uf023"
+format = "[$path]($style)[$read_only]($read_only_style) "
+
+[git_branch]
+symbol = "\ue0a0 "
+style = "violeta"
+format = "[$symbol$branch]($style) "
+
+[git_status]
+style = "amarillo"
+format = '([$all_status$ahead_behind]($style) )'
+modified = "●${count}"
+staged = "+${count}"
+untracked = "?${count}"
+deleted = "✘${count}"
+renamed = "»${count}"
+stashed = "≡"
+conflicted = "⚡${count}"
+ahead = "⇡${count}"
+behind = "⇣${count}"
+diverged = "⇡${ahead_count}⇣${behind_count}"
+
+[git_state]
+style = "rojo"
+
+[nodejs]
+symbol = "\ue718 "
+style = "verde"
+format = "[$symbol$version]($style) "
+detect_files = ["package.json", ".nvmrc"]
+
+[python]
+symbol = "\ue73c "
+style = "amarillo"
+format = "[$symbol$version( \\($virtualenv\\))]($style) "
+
+[rust]
+symbol = "\ue7a8 "
+style = "rojo"
+format = "[$symbol$version]($style) "
+
+[golang]
+symbol = "\ue627 "
+style = "cian"
+format = "[$symbol$version]($style) "
+
+[docker_context]
+symbol = "\uf308 "
+style = "azul"
+format = "[$symbol$context]($style) "
+
+[cmd_duration]
+min_time = 3000
+style = "gris"
+format = "[\uf017 $duration]($style)"
+
+[sudo]
+disabled = false
+symbol = "\uf09c "
+style = "rojo"
+format = "[$symbol]($style)"
+
+[jobs]
+symbol = "✦"
+style = "amarillo"
+
+[character]
+success_symbol = "[❯](bold verde)"
+error_symbol = "[❯](bold rojo)"
+vimcmd_symbol = "[❮](bold azul)"

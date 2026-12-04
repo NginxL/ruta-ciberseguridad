@@ -1,0 +1,7 @@
+# Instalado por blue-team/hardening/endurecer.sh en /etc/fail2ban/jail.d/blue-team.local
+[sshd]
+enabled  = true
+backend  = systemd
+maxretry = 4
+findtime = 10m
+bantime  = 1h

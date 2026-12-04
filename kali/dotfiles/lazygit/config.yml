@@ -1,0 +1,36 @@
+# lazygit — Eva-Comando, diffs con delta
+gui:
+  nerdFontsVersion: "3"
+  showBottomLine: true
+  showRandomTip: false
+  border: rounded
+  theme:
+    activeBorderColor:
+      - "#ff7a1a"
+      - bold
+    inactiveBorderColor:
+      - "#4a3a28"
+    searchingActiveBorderColor:
+      - "#ffd34d"
+      - bold
+    optionsTextColor:
+      - "#ff7a1a"
+    selectedLineBgColor:
+      - "#4a2a10"
+    cherryPickedCommitFgColor:
+      - "#ff7a1a"
+    cherryPickedCommitBgColor:
+      - "#c586ff"
+    markedBaseCommitFgColor:
+      - "#ff7a1a"
+    markedBaseCommitBgColor:
+      - "#ffd34d"
+    unstagedChangesColor:
+      - "#ff4a3d"
+    defaultFgColor:
+      - "#f3e9dc"
+git:
+  pagers:
+    - pager: delta --no-gitconfig --dark --paging=never --line-numbers --syntax-theme=ansi
+update:
+  method: never

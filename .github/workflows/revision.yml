@@ -1,0 +1,33 @@
+name: Revisión
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Datos de redes reales
+        run: python3 scripts/revisar-datos-reales.py .
+
+      - name: Secretos (gitleaks)
+        run: docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:latest dir /repo --redact --no-banner
+
+      - name: Scripts de bash (shellcheck)
+        run: shellcheck -x kali/provisionar.sh kali/instalar-usuario.sh kali/sesiones/blue kali/sesiones/dev blue-team/hardening/endurecer.sh scripts/crear-issues.sh kali/extras/tema-eva/*.sh
+
+      - name: Comandos bt-* (sintaxis de zsh)
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q zsh
+          zsh -n blue-team/herramientas/blue-team.zsh
+
+      - name: Generador del laboratorio 01 (sintaxis)
+        run: python3 -m py_compile blue-team/labs/01-snmp-comunidad-por-defecto/generar-pcap.py scripts/revisar-datos-reales.py kali/extras/tema-eva/recolorear.py kali/extras/tema-eva/extension/datos.py

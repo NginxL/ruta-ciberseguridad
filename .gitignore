@@ -1,0 +1,38 @@
+# Evidencia y resultados: nunca van al repositorio
+redes/
+host/
+informes/
+*.pcap
+*.pcapng
+*.cap
+*.nmap
+*.gnmap
+*-suricata/
+*-zeek/
+eve.json
+fast.log
+
+# Respaldos y registros locales
+respaldo-*/
+*.log
+*.bak
+
+# Secretos
+.env
+.env.*
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+
+# Tipografía que descarga kali/extras/tema-eva/generar-imagenes.sh (15 MB)
+kali/extras/tema-eva/fuentes/ShipporiMinchoB1-*.ttf
+
+# Python y editores
+__pycache__/
+*.pyc
+.venv/
+.vscode/
+.idea/
+*.swp
+.DS_Store

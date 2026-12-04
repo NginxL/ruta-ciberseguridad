@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" width="1280" height="360" role="img" aria-labelledby="t d">
+  <title id="t">Ruta de Ciberseguridad</title>
+  <desc id="d">Ruta de aprendizaje en español y toolkit de blue team. Proyecto personal.</desc>
+  <defs>
+    <pattern id="hex" width="74" height="128" patternUnits="userSpaceOnUse">
+      <path d="M37 0 L74 21.3 L74 64 L37 85.3 L0 64 L0 21.3 Z M37 85.3 L37 128" fill="none" stroke="#ff7a1a" stroke-opacity=".22" stroke-width="1.2"/>
+      <path d="M0 106.7 L37 128 L74 106.7" fill="none" stroke="#ff7a1a" stroke-opacity=".22" stroke-width="1.2"/>
+    </pattern>
+    <pattern id="franja" width="32" height="32" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <rect width="16" height="32" fill="#ff7a1a"/>
+      <rect x="16" width="16" height="32" fill="#0a0907"/>
+    </pattern>
+    <radialGradient id="foco" cx="78%" cy="40%" r="60%">
+      <stop offset="0" stop-color="#ff7a1a" stop-opacity=".20"/>
+      <stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1280" height="360" fill="#0a0907"/>
+  <rect width="1280" height="360" fill="url(#hex)"/>
+  <rect width="1280" height="360" fill="url(#foco)"/>
+  <rect width="1280" height="16" fill="url(#franja)"/>
+  <rect y="344" width="1280" height="16" fill="url(#franja)"/>
+
+  <g font-family="'Barlow Condensed','Arial Narrow','Roboto Condensed','DejaVu Sans Condensed',Arial,sans-serif">
+    <text x="72" y="96" font-size="20" font-weight="600" letter-spacing="6" fill="#ff7a1a">APRENDER · DEFENDER · COMPARTIR</text>
+    <text x="72" y="182" font-size="84" font-weight="700" letter-spacing="2" fill="#f3e9dc">RUTA DE</text>
+    <text x="72" y="262" font-size="84" font-weight="700" letter-spacing="2" fill="#f3e9dc">CIBERSEGURIDAD</text>
+    <text x="72" y="306" font-size="21" font-weight="500" letter-spacing="4" fill="#a39480">DE CERO A BLUE TEAM · EN ESPAÑOL · PROYECTO PERSONAL</text>
+  </g>
+
+  <!-- emblema: hexágono con escudo -->
+  <g transform="translate(1000 78) scale(1.25)" fill="none">
+    <path d="M75 4 L146 45 L146 123 L75 164 L4 123 L4 45 Z" stroke="#ff7a1a" stroke-width="4"/>
+    <path d="M75 26 L127 56 L127 112 L75 142 L23 112 L23 56 Z" stroke="#ff7a1a" stroke-opacity=".45" stroke-width="2"/>
+    <path d="M75 52 L104 63 V86 C104 104 91 115 75 120 C59 115 46 104 46 86 V63 Z" stroke="#f3e9dc" stroke-width="4"/>
+    <path d="M63 86 L72 95 L89 76" stroke="#ff7a1a" stroke-width="5"/>
+  </g>
+</svg>

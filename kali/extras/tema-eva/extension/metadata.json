@@ -1,0 +1,7 @@
+{
+  "uuid": "eva-comando@blue-team.example",
+  "name": "Eva-Comando: barra",
+  "description": "Nombres de escritorio en la barra superior e indicadores de WARP y firewall. Parte del tema Eva-Comando.",
+  "shell-version": ["50"],
+  "version": 1
+}

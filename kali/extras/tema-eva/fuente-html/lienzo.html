@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Lienzos del tema</title>
+<style>
+@font-face { font-family: "Barlow Condensed"; font-weight: 500; src: url("../fuentes/BarlowCondensed-Medium.ttf"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; src: url("../fuentes/BarlowCondensed-SemiBold.ttf"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 700; src: url("../fuentes/BarlowCondensed-Bold.ttf"); }
+@font-face { font-family: "Shippori Mincho B1"; font-weight: 800; src: url("../fuentes/ShipporiMinchoB1-ExtraBold.ttf"); }
+:root { --acento: #ff7a1a; --ambar: #ffb000; --alerta: #ff4a3d; --ok: #8dfc7b; --fondo: #0a0907; --panel: #15110c; --texto: #f3e9dc; --tenue: #a39480; --linea: rgba(255,122,26,.30); }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: transparent; font-family: "Barlow Condensed", sans-serif; color: var(--texto); }
+.lienzo { display: none; position: absolute; inset: 0; overflow: hidden; }
+.opaco { background: var(--fondo); }
+.hex { position: absolute; inset: 0; }
+.serif { font-family: "Shippori Mincho B1", serif; font-weight: 800; }
+.etq { font-weight: 600; letter-spacing: .32em; color: var(--acento); }
+.franja { position: absolute; left: 0; right: 0; background: repeating-linear-gradient(-45deg, var(--acento) 0 16px, var(--fondo) 16px 32px); }
+.titulo { transform: scaleX(.82); transform-origin: left; line-height: .92; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <pattern id="hex" width="74" height="128" patternUnits="userSpaceOnUse">
+      <path d="M37 0 L74 21.3 L74 64 L37 85.3 L0 64 L0 21.3 Z M37 85.3 L37 128" fill="none" stroke="rgba(255,122,26,.30)" stroke-width="1.2"/>
+      <path d="M0 106.7 L37 128 L74 106.7" fill="none" stroke="rgba(255,122,26,.30)" stroke-width="1.2"/>
+    </pattern>
+    <radialGradient id="foco" cx="72%" cy="36%" r="62%"><stop offset="0" stop-color="#ff7a1a" stop-opacity=".17"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="vineta" cx="50%" cy="50%" r="75%"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
+  </defs>
+</svg>
+
+<!-- ================= FONDO DE ESCRITORIO ================= -->
+<div class="lienzo opaco" id="fondo">
+  <svg class="hex" width="100%" height="100%"><rect width="100%" height="100%" fill="url(#hex)" opacity=".5"/><rect width="100%" height="100%" fill="url(#foco)"/><rect width="100%" height="100%" fill="url(#vineta)"/></svg>
+  <div style="position:absolute; right:96px; top:100px; text-align:right">
+    <div class="etq" style="font-size:19px">SISTEMA DE DEFENSA · <span class="equipo">KALI</span></div>
+    <div style="font-size:16px; letter-spacing:.24em; color:var(--tenue); margin-top:6px">PROTEGER · DETECTAR · RESPONDER</div>
+  </div>
+  <div style="position:absolute; left:96px; bottom:170px">
+    <div class="etq" style="font-size:20px">KALI LINUX · OPERACIONES DEFENSIVAS</div>
+    <div class="serif titulo" style="font-size:158px; margin-top:6px">BLUE<br>TEAM</div>
+    <div style="display:flex; align-items:baseline; gap:24px; margin-top:14px">
+      <div class="serif" style="font-size:58px; color:var(--acento)">防衛作戦</div>
+      <div style="font-size:20px; letter-spacing:.2em; color:var(--tenue)">DEFENSA EN PROFUNDIDAD</div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= LOGIN ================= -->
+<div class="lienzo opaco" id="login">
+  <svg class="hex" width="100%" height="100%"><rect width="100%" height="100%" fill="url(#hex)" opacity=".34"/><rect width="100%" height="100%" fill="url(#vineta)"/></svg>
+  <div class="franja" style="top:0; height:22px"></div>
+  <div class="franja" style="bottom:0; height:22px"></div>
+  <img src="../imagenes/sello.png" style="position:absolute; left:104px; top:96px; width:170px; height:170px">
+  <div style="position:absolute; left:104px; top:300px">
+    <div class="etq" style="font-size:21px">ACCESO RESTRINGIDO</div>
+    <div class="serif titulo" style="font-size:176px; margin-top:8px"><span class="equipo">KALI</span></div>
+    <div class="serif" style="font-size:66px; color:var(--acento); margin-top:6px">防衛作戦</div>
+    <div style="font-size:21px; letter-spacing:.22em; color:var(--tenue); margin-top:22px; line-height:1.5">ESTACIÓN DE OPERACIONES DEFENSIVAS<br>SOLO PERSONAL AUTORIZADO</div>
+  </div>
+  <div style="position:absolute; right:104px; bottom:64px; text-align:right; font-size:18px; font-weight:600; letter-spacing:.22em; color:var(--tenue)">KALI GNU/LINUX ROLLING<br><span style="color:var(--acento)">認証 · IDENTIFICACIÓN REQUERIDA</span></div>
+</div>
+
+<!-- ================= GRUB ================= -->
+<div class="lienzo opaco" id="grub">
+  <svg class="hex" width="100%" height="100%"><rect width="100%" height="100%" fill="url(#hex)" opacity=".34"/><rect width="100%" height="100%" fill="url(#vineta)"/></svg>
+  <div class="franja" style="top:0; height:22px"></div>
+  <div class="franja" style="bottom:0; height:22px"></div>
+  <div style="position:absolute; left:104px; top:230px">
+    <div class="etq" style="font-size:21px">SECUENCIA DE ARRANQUE</div>
+    <div class="serif titulo" style="font-size:150px; margin-top:8px">BLUE<br>TEAM</div>
+    <div class="serif" style="font-size:60px; color:var(--acento); margin-top:10px">起動</div>
+    <div style="font-size:20px; letter-spacing:.22em; color:var(--tenue); margin-top:18px">KALI LINUX · <span class="equipo">KALI</span></div>
+  </div>
+  <!-- marco del menú: 50%..94% ancho, 27%..73% alto -->
+  <div style="position:absolute; left:50%; top:27%; width:44%; height:46%; border:2px solid var(--acento); background:rgba(21,17,12,.92)">
+    <div style="height:44px; display:flex; align-items:center; justify-content:space-between; padding:0 22px; border-bottom:1px solid var(--linea); font-size:19px; font-weight:600; letter-spacing:.24em">
+      <span style="color:var(--acento)">SELECCIÓN DE SISTEMA</span><span style="color:var(--tenue)">選択</span>
+    </div>
+  </div>
+  <div style="position:absolute; left:50%; top:75.5%; width:44%; display:flex; justify-content:space-between; font-size:18px; font-weight:600; letter-spacing:.2em; color:var(--tenue)">
+    <span>↑ ↓ ELEGIR</span><span>ENTER ARRANCAR</span><span>E EDITAR</span>
+  </div>
+</div>
+
+<!-- ================= EMBLEMA DE ARRANQUE (transparente, 520x400) ================= -->
+<div class="lienzo" id="emblema" style="display:none">
+  <div style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px">
+    <svg width="150" height="168" viewBox="0 0 150 168"><path d="M75 4 L146 45 L146 123 L75 164 L4 123 L4 45 Z" fill="none" stroke="#ff7a1a" stroke-width="4"/><path d="M75 26 L127 56 L127 112 L75 142 L23 112 L23 56 Z" fill="none" stroke="rgba(255,122,26,.45)" stroke-width="2"/><path d="M75 52 L104 63 V86 C104 104 91 115 75 120 C59 115 46 104 46 86 V63 Z" fill="none" stroke="#f3e9dc" stroke-width="4"/><path d="M63 86 L72 95 L89 76" fill="none" stroke="#ff7a1a" stroke-width="5"/></svg>
+    <div class="serif" style="font-size:74px; transform:scaleX(.82); line-height:1">BLUE TEAM</div>
+    <div class="serif" style="font-size:34px; color:var(--acento)">防衛作戦</div>
+    <div class="etq" style="font-size:17px; margin-top:6px">INICIANDO SISTEMA DE DEFENSA</div>
+  </div>
+</div>
+
+<!-- ================= MARCA DEL LOGIN (transparente, 420x64) ================= -->
+<div class="lienzo" id="marca" style="display:none">
+  <div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; gap:16px">
+    <span class="serif" style="font-size:38px; transform:scaleX(.85)">BLUE TEAM</span>
+    <span class="serif" style="font-size:30px; color:var(--acento)">防衛作戦</span>
+  </div>
+</div>
+
+<script>
+  // Nombre del equipo: se pasa en la dirección (?equipo=NOMBRE); por defecto, KALI.
+  var equipo = (new URLSearchParams(location.search).get("equipo") || "KALI").toUpperCase();
+  document.querySelectorAll(".equipo").forEach(function (e) { e.textContent = equipo; });
+  var id = (location.hash || "#fondo").slice(1);
+  var el = document.getElementById(id);
+  if (el) el.style.display = "block";
+</script>
+</body>
+</html>

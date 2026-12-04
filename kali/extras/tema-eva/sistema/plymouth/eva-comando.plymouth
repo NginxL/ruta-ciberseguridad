@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Eva-Comando
+Description=Kali Blue Team, paleta naranja comando
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/eva-comando
+ScriptFile=/usr/share/plymouth/themes/eva-comando/eva-comando.script

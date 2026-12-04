@@ -1,0 +1,33 @@
+name: Proponer una regla de detección
+description: Una regla nueva de Suricata, Sigma o auditd
+labels: [detecciones]
+body:
+  - type: dropdown
+    id: motor
+    attributes:
+      label: Para qué motor
+      options: [Suricata, Sigma, auditd, Otro]
+    validations:
+      required: true
+  - type: textarea
+    id: que
+    attributes:
+      label: Qué detecta y por qué importa
+      description: Qué pasa en la red o en el equipo, y qué podría hacer alguien si nadie lo nota.
+    validations:
+      required: true
+  - type: textarea
+    id: falsos
+    attributes:
+      label: Falsos positivos que imaginás
+  - type: textarea
+    id: prueba
+    attributes:
+      label: Cómo se podría probar sin una red real
+      description: Por ejemplo, qué tráfico habría que agregar al generador del laboratorio 01.
+  - type: checkboxes
+    id: yo
+    attributes:
+      label: ¿La querés escribir vos?
+      options:
+        - label: Sí, la tomo

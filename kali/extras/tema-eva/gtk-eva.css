@@ -1,0 +1,54 @@
+/* Eva-Comando — colores para aplicaciones GTK (libadwaita y adw-gtk3) */
+@define-color accent_color #ff9447;
+@define-color accent_bg_color #ff7a1a;
+@define-color accent_fg_color #0a0907;
+@define-color window_bg_color #100d0a;
+@define-color window_fg_color #f3e9dc;
+@define-color view_bg_color #0a0907;
+@define-color view_fg_color #f3e9dc;
+@define-color headerbar_bg_color #15110c;
+@define-color headerbar_fg_color #f3e9dc;
+@define-color headerbar_backdrop_color #100d0a;
+@define-color headerbar_border_color #ff7a1a;
+@define-color sidebar_bg_color #15110c;
+@define-color sidebar_fg_color #f3e9dc;
+@define-color sidebar_backdrop_color #100d0a;
+@define-color secondary_sidebar_bg_color #120f0b;
+@define-color secondary_sidebar_backdrop_color #100d0a;
+@define-color card_bg_color rgba(255, 255, 255, 0.04);
+@define-color card_fg_color #f3e9dc;
+@define-color popover_bg_color #1a1510;
+@define-color popover_fg_color #f3e9dc;
+@define-color dialog_bg_color #15110c;
+@define-color dialog_fg_color #f3e9dc;
+@define-color destructive_bg_color #c93328;
+@define-color warning_color #ffb000;
+@define-color success_color #8dfc7b;
+@define-color error_color #ff4a3d;
+
+:root {
+  --accent-color: #ff9447;
+  --accent-bg-color: #ff7a1a;
+  --accent-fg-color: #0a0907;
+  --window-bg-color: #100d0a;
+  --window-fg-color: #f3e9dc;
+  --view-bg-color: #0a0907;
+  --view-fg-color: #f3e9dc;
+  --headerbar-bg-color: #15110c;
+  --headerbar-fg-color: #f3e9dc;
+  --headerbar-backdrop-color: #100d0a;
+  --sidebar-bg-color: #15110c;
+  --sidebar-fg-color: #f3e9dc;
+  --sidebar-backdrop-color: #100d0a;
+  --secondary-sidebar-bg-color: #120f0b;
+  --popover-bg-color: #1a1510;
+  --popover-fg-color: #f3e9dc;
+  --dialog-bg-color: #15110c;
+  --dialog-fg-color: #f3e9dc;
+  --window-radius: 0px;
+}
+
+/* Ventanas en ángulo recto, con filo naranja en la ventana activa */
+window.csd, window.csd > .titlebar, window.csd headerbar, decoration { border-radius: 0; }
+window.csd:not(.maximized):not(.fullscreen):not(.tiled) { outline: 1px solid alpha(#ff7a1a, 0.55); outline-offset: -1px; }
+window.csd:backdrop:not(.maximized):not(.fullscreen):not(.tiled) { outline-color: alpha(#ff7a1a, 0.18); }

@@ -1,0 +1,41 @@
+# Eva-Comando — GRUB «consola de mando»
+# El marco del menú está dibujado en fondo.png: 25%..75% de ancho, 31%..69% de alto,
+# con un encabezado en su parte superior. La lista va debajo de ese encabezado.
+
+title-text: ""
+desktop-image: "fondo.png"
+desktop-color: "#0a0907"
+terminal-left: "0"
+terminal-top: "0"
+terminal-width: "100%"
+terminal-height: "100%"
+terminal-border: "0"
+
++ boot_menu {
+  left = 26%
+  top = 38%
+  width = 48%
+  height = 29%
+  item_font = "Barlow Condensed Regular 28"
+  item_color = "#d9cbb8"
+  selected_item_color = "#0a0907"
+  icon_width = 0
+  icon_height = 0
+  item_icon_space = 0
+  item_height = 40
+  item_padding = 14
+  item_spacing = 6
+  selected_item_pixmap_style = "select_*.png"
+  scrollbar = false
+}
+
++ label {
+  top = 76%
+  left = 25%
+  width = 50%
+  align = "center"
+  id = "__timeout__"
+  text = "ARRANQUE AUTOMÁTICO EN %d S"
+  font = "Barlow Condensed Regular 22"
+  color = "#ff7a1a"
+}

@@ -1,0 +1,22 @@
+name: Proponer un runbook o una cacería
+description: Un procedimiento paso a paso que falta
+labels: [runbooks]
+body:
+  - type: input
+    id: cuando
+    attributes:
+      label: Cuándo se usaría
+      description: La alerta, el síntoma o la pregunta que lo dispara.
+    validations:
+      required: true
+  - type: textarea
+    id: pasos
+    attributes:
+      label: Qué pasos tendría
+      description: Aunque sea una lista de ideas.
+  - type: checkboxes
+    id: yo
+    attributes:
+      label: ¿Lo querés escribir vos?
+      options:
+        - label: Sí, lo tomo

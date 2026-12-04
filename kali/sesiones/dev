@@ -1,0 +1,109 @@
+#!/usr/bin/env bash
+# dev — arma la sesión de desarrollo de un proyecto:
+#
+#     trabajo  |  dev server
+#              |  lazygit
+#
+#   dev                 en la carpeta de un proyecto: lo abre; si no, deja elegir
+#   dev mi-proyecto     abre ese proyecto (busca en ~ y ~/Projects)
+#   dev -l              lista las sesiones abiertas
+#   dev -c [proyecto]   cierra la sesión (corta el dev server)
+#
+# La sesión vive en tmux: cerrar la ventana no la corta; `dev <proyecto>` la retoma.
+# El panel de trabajo queda con una terminal en el proyecto. Si definís DEV_PROGRAMA
+# (tu editor, por ejemplo), arranca eso en su lugar.
+set -u
+PROGRAMA="${DEV_PROGRAMA:-}"
+RAICES=("$HOME" "$HOME/Projects")
+
+proyectos() {  # carpetas que parecen proyectos, las más recientes primero
+  local r d
+  for r in "${RAICES[@]}"; do
+    for d in "$r"/*/; do
+      d=${d%/}
+      [[ -f $d/package.json || -d $d/.git ]] && printf '%s\t%s\n' "$(stat -c %Y "$d")" "$d"
+    done
+  done | sort -rn | cut -f2 | awk '!v[$0]++'
+}
+
+elegir() {  # $1 = texto inicial de búsqueda (opcional)
+  local lista; lista=$(proyectos | sed "s|^$HOME/||")
+  [[ -z $lista ]] && { echo "No encontré proyectos en ~ ni en ~/Projects." >&2; return 1; }
+  if command -v fzf >/dev/null; then
+    printf '%s\n' "$lista" | fzf --query="${1:-}" --select-1 --prompt="Proyecto ❯ " --height=70% --reverse --border=rounded \
+      --preview="git -C $HOME/{} log --oneline -10 --color=always 2>/dev/null || ls $HOME/{}" --preview-window=right,55%
+  else
+    select p in $lista; do [[ -n $p ]] && { echo "$p"; break; }; done
+  fi
+}
+
+nombre_sesion() { local n; n=$(basename "$1"); echo "dev-${n//[.: ]/_}"; }
+
+resolver() {  # argumento -> ruta absoluta del proyecto
+  local a=${1:-} r top sel
+  if [[ -z $a ]]; then
+    top=$(git rev-parse --show-toplevel 2>/dev/null)
+    if [[ -n $top && $top != "$HOME" ]]; then echo "$top"; return; fi
+    if [[ -f package.json && $PWD != "$HOME" ]]; then echo "$PWD"; return; fi
+  elif [[ -d $a ]]; then
+    (cd "$a" && pwd); return
+  else
+    for r in "${RAICES[@]}"; do [[ -d $r/$a ]] && { echo "$r/$a"; return; }; done
+  fi
+  sel=$(elegir "$a") || return 1
+  [[ -n $sel ]] && echo "$HOME/$sel"
+}
+
+case "${1:-}" in
+  -h|--help) sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+  -l|--lista) tmux ls -F '#{session_name}  (#{session_windows} ventana, creada #{t:session_created})' 2>/dev/null | grep '^dev-' || echo "No hay sesiones de desarrollo abiertas."; exit 0 ;;
+  -c|--cerrar)
+    DIR=$(resolver "${2:-}") || exit 1; S=$(nombre_sesion "$DIR")
+    tmux kill-session -t "=$S" 2>/dev/null && echo "Sesión $S cerrada." || echo "No había sesión $S."; exit 0 ;;
+esac
+
+DIR=$(resolver "${1:-}") || exit 1
+[[ -z $DIR || ! -d $DIR ]] && exit 1
+S=$(nombre_sesion "$DIR")
+
+if ! tmux has-session -t "=$S" 2>/dev/null; then
+  # --- comando del dev server según el proyecto ---
+  SERVIDOR=""
+  if [[ -f $DIR/package.json ]] && jq -e '.scripts.dev' "$DIR/package.json" >/dev/null 2>&1; then
+    if   [[ -f $DIR/pnpm-lock.yaml ]];                      then SERVIDOR="pnpm dev"
+    elif [[ -f $DIR/yarn.lock ]];                           then SERVIDOR="yarn dev"
+    elif [[ -f $DIR/bun.lockb || -f $DIR/bun.lock ]];       then SERVIDOR="bun dev"
+    else                                                         SERVIDOR="npm run dev"; fi
+  fi
+
+  COLS=$(tput cols 2>/dev/null || echo 200); FILAS=$(tput lines 2>/dev/null || echo 50)
+  tmux new-session -d -s "$S" -n "$(basename "$DIR")" -c "$DIR" -x "$COLS" -y "$FILAS"
+  P1=$(tmux display -p -t "$S" '#{pane_id}')
+  P2=$(tmux split-window -h -l 38% -t "$P1" -c "$DIR" -P -F '#{pane_id}')
+  P3=$(tmux split-window -v -l 50% -t "$P2" -c "$DIR" -P -F '#{pane_id}')
+
+  titular() { tmux select-pane -t "$1" -T "$2"; tmux set-option -p -t "$1" allow-set-title off 2>/dev/null; }
+  titular "$P1" "trabajo"
+  titular "$P2" "${SERVIDOR:+dev server · $SERVIDOR}"; [[ -z $SERVIDOR ]] && titular "$P2" "terminal"
+  titular "$P3" "git"
+
+  [[ -n $PROGRAMA ]] && command -v "${PROGRAMA%% *}" >/dev/null && tmux send-keys -t "$P1" "$PROGRAMA" Enter
+  [[ -n $SERVIDOR ]] && tmux send-keys -t "$P2" "$SERVIDOR" Enter
+  if [[ -d $DIR/.git ]] && command -v lazygit >/dev/null; then tmux send-keys -t "$P3" "lazygit" Enter; fi
+  tmux select-pane -t "$P1"
+
+  # --- cuando el dev server anuncia su dirección, abrirla en el navegador ---
+  if [[ -n $SERVIDOR && -z ${DEV_SIN_NAVEGADOR:-} ]]; then
+    (
+      for _ in $(seq 1 90); do
+        url=$(tmux capture-pane -p -J -t "$P2" 2>/dev/null | grep -oE 'https?://(localhost|127\.0\.0\.1):[0-9]+' | head -1)
+        [[ -n $url ]] && { xdg-open "$url" >/dev/null 2>&1; break; }
+        sleep 1
+      done
+    ) >/dev/null 2>&1 &
+    disown
+  fi
+fi
+
+[[ -n ${DEV_SIN_ADJUNTAR:-} ]] && { echo "$S"; exit 0; }
+if [[ -n ${TMUX:-} ]]; then tmux switch-client -t "=$S"; else exec tmux attach-session -t "=$S"; fi

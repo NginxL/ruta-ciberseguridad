@@ -1,0 +1,41 @@
+name: Algo no funciona
+description: Un script, un comando bt-* o una regla que falla o hace algo distinto de lo que dice
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **No pegues datos de una red real.** Antes de enviar, sacá de la salida las direcciones IP, los nombres de equipo, de usuario y de red.
+        Si lo que encontraste es un problema de seguridad o datos reales publicados por error, no uses este formulario: seguí SECURITY.md.
+  - type: input
+    id: que
+    attributes:
+      label: Qué corriste
+      placeholder: bt-hosts, kali/provisionar.sh --sin-upgrade, ...
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: Qué esperabas y qué pasó
+    validations:
+      required: true
+  - type: textarea
+    id: salida
+    attributes:
+      label: Salida o mensaje de error (sin datos reales)
+      render: text
+  - type: input
+    id: sistema
+    attributes:
+      label: Sistema
+      placeholder: Kali 2026.3, Debian 13, ...
+    validations:
+      required: true
+  - type: checkboxes
+    id: datos
+    attributes:
+      label: Datos reales
+      options:
+        - label: Revisé que lo que pegué no tiene datos de una red real
+          required: true

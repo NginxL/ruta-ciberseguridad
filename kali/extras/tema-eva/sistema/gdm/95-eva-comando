@@ -1,0 +1,9 @@
+# Eva-Comando: aspecto de la pantalla de ingreso (GDM).
+# Se quita con restaurar-sistema.sh
+[org/gnome/login-screen]
+logo='/usr/share/eva-comando/marca-login.png'
+
+[org/gnome/desktop/interface]
+color-scheme='prefer-dark'
+accent-color='orange'
+font-name='Barlow Condensed Medium 13'

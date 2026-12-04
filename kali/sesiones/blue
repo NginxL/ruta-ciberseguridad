@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+# blue — sesión de trabajo defensivo:
+#
+#   ventana 1 «panel»                         ventana 2 «recursos» (Alt+2)
+#     trabajo          |  estado del equipo     btop
+#                      |  registro en vivo
+#                      |  shell libre
+#
+#   blue        abre la sesión (o la retoma si ya estaba abierta)
+#   blue -c     la cierra
+#
+# El panel de trabajo arranca en $BT_HOME (por defecto ~/blue-team) con la ayuda de los
+# comandos bt-*, definidos en $BT_HOME/shell/blue-team.zsh. Si definís BLUE_PROGRAMA
+# (tu editor, un gestor de archivos, lo que uses para trabajar), arranca eso en su lugar.
+set -u
+S=blue
+PROGRAMA="${BLUE_PROGRAMA:-}"
+DIR="${BT_HOME:-$HOME/blue-team}"
+
+case "${1:-}" in
+  -h|--help)   sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+  -c|--cerrar) tmux kill-session -t "=$S" 2>/dev/null && echo "Sesión cerrada." || echo "La sesión no estaba abierta."; exit 0 ;;
+esac
+
+if ! tmux has-session -t "=$S" 2>/dev/null; then
+  COLS=$(tput cols 2>/dev/null || echo 200); FILAS=$(tput lines 2>/dev/null || echo 50)
+  tmux new-session -d -s "$S" -n panel -c "$DIR" -x "$COLS" -y "$FILAS"
+  P1=$(tmux display -p -t "$S" '#{pane_id}')                                 # izquierda: trabajo
+  P2=$(tmux split-window -h -l 42% -t "$P1" -c "$DIR" -P -F '#{pane_id}')    # derecha arriba: estado
+  P3=$(tmux split-window -v -l 62% -t "$P2" -c "$DIR" -P -F '#{pane_id}')    # derecha medio: registro
+  P4=$(tmux split-window -v -l 45% -t "$P3" -c "$DIR" -P -F '#{pane_id}')    # derecha abajo: shell
+
+  titular() { tmux select-pane -t "$1" -T "$2"; tmux set-option -p -t "$1" allow-set-title off 2>/dev/null; }
+  titular "$P1" "trabajo"
+  titular "$P2" "estado · se actualiza cada 30 s"
+  titular "$P3" "registro en vivo · SSH, sudo, fail2ban, escritorio remoto"
+  titular "$P4" "shell"
+
+  if [[ -n $PROGRAMA ]] && command -v "${PROGRAMA%% *}" >/dev/null; then
+    tmux send-keys -t "$P1" "$PROGRAMA" Enter
+    tmux send-keys -t "$P4" "clear; bt-ayuda" Enter
+  else
+    tmux send-keys -t "$P1" "clear; bt-ayuda" Enter
+    tmux send-keys -t "$P4" "clear" Enter
+  fi
+  tmux send-keys -t "$P2" "bt-estado -v" Enter
+  tmux send-keys -t "$P3" "bt-vivo" Enter
+
+  # ventana 2: recursos (btop necesita una ventana ancha para verse completo)
+  if command -v btop >/dev/null; then
+    W2=$(tmux new-window -d -t "=$S:" -n recursos -c "$DIR" -P -F '#{pane_id}')
+    titular "$W2" "recursos"
+    tmux send-keys -t "$W2" "btop" Enter
+  fi
+  tmux select-window -t "=$S:1"
+  tmux select-pane -t "$P1"
+fi
+
+[[ -n ${BLUE_SIN_ADJUNTAR:-} ]] && { echo "$S"; exit 0; }
+if [[ -n ${TMUX:-} ]]; then tmux switch-client -t "=$S"; else exec tmux attach-session -t "=$S"; fi

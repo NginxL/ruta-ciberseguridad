@@ -1,0 +1,87 @@
+/* Eva-Comando: barra superior y widgets de escritorio */
+
+/* --- Escritorios --- */
+.eva-escritorios {
+  spacing: 2px;
+  margin: 0 10px; }
+
+.eva-escritorio {
+  padding: 2px 10px;
+  border-radius: 0;
+  color: #a39480;
+  font-weight: 600; }
+  .eva-escritorio:hover, .eva-escritorio:focus {
+    color: #f3e9dc;
+    background-color: rgba(255, 122, 26, 0.25); }
+  .eva-escritorio.activo {
+    color: #0a0907;
+    background-color: #ff7a1a; }
+
+/* --- Indicadores --- */
+.eva-indicador {
+  spacing: 6px; }
+
+.eva-luz {
+  width: 8px;
+  height: 8px;
+  background-color: #6b5d4c; }
+  .eva-luz.bien { background-color: #8dfc7b; }
+  .eva-luz.aviso { background-color: #ffb000; }
+  .eva-luz.mal { background-color: #ff4a3d; }
+
+.eva-texto {
+  font-weight: 600; }
+
+/* --- Menús de los indicadores --- */
+.popup-menu-item.eva-menu-titulo, .popup-menu-item.eva-menu-titulo:insensitive {
+  color: #ff7a1a !important;
+  font-weight: 700; }
+.popup-menu-item.eva-menu-info, .popup-menu-item.eva-menu-info:insensitive {
+  color: #a39480 !important; }
+.eva-menu-info {
+  color: #a39480;
+  min-width: 22em; }
+.eva-menu-valor {
+  color: #f3e9dc;
+  font-weight: 600;
+  padding-left: 2em; }
+  .eva-menu-valor.bien { color: #8dfc7b; }
+  .eva-menu-valor.aviso { color: #ffb000; }
+  .eva-menu-valor.mal { color: #ff4a3d; }
+.eva-menu-accion {
+  color: #f3e9dc;
+  font-weight: 600; }
+
+/* --- Widgets de escritorio --- */
+.eva-widgets {
+  spacing: 14px;
+  width: 400px; }
+
+.eva-widget {
+  background-color: rgba(16, 13, 10, 0.9);
+  border: 1px solid #ff7a1a;
+  border-top-width: 4px;
+  padding: 12px 16px 14px 16px;
+  spacing: 5px; }
+
+.eva-widget-titulo {
+  color: #ff7a1a;
+  font-weight: 700;
+  font-size: 12pt;
+  padding-bottom: 4px; }
+
+.eva-widget-fila {
+  spacing: 16px; }
+.eva-widget-izq {
+  color: #a39480; }
+.eva-widget-der {
+  color: #f3e9dc;
+  font-weight: 600; }
+  .eva-widget-der.bien { color: #8dfc7b; }
+  .eva-widget-der.aviso { color: #ffb000; }
+  .eva-widget-der.mal { color: #ff4a3d; }
+
+/* Filo naranja del dock: las extensiones tienen prioridad sobre el tema,
+   así que se fija desde acá. */
+#dashtodockContainer #dash .dash-background {
+  box-shadow: inset 0 0 0 1px #ff7a1a !important; }

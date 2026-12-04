@@ -1,0 +1,28 @@
+# Reglas básicas de auditd para una estación de trabajo.
+# Las instala blue-team/hardening/endurecer.sh en /etc/audit/rules.d/blue-team.rules
+# Cada regla lleva una clave (-k) para buscarla después:  sudo ausearch -k <clave> -i
+
+# Cuentas y grupos
+-w /etc/passwd -p wa -k identidad
+-w /etc/shadow -p wa -k identidad
+-w /etc/group -p wa -k identidad
+
+# Quién puede ser root
+-w /etc/sudoers -p wa -k sudoers
+-w /etc/sudoers.d/ -p wa -k sudoers
+
+# Configuración de SSH
+-w /etc/ssh/sshd_config -p wa -k sshd
+-w /etc/ssh/sshd_config.d/ -p wa -k sshd
+
+# Tareas programadas y servicios: los lugares clásicos de persistencia
+-w /etc/cron.d/ -p wa -k cron
+-w /etc/crontab -p wa -k cron
+-w /var/spool/cron/ -p wa -k cron
+-w /etc/systemd/system/ -p wa -k persistencia
+
+# Carga y descarga de módulos del kernel
+-a always,exit -F arch=b64 -S init_module,finit_module,delete_module -k modulos
+
+# Todo comando ejecutado como root por una persona que inició sesión
+-a always,exit -F arch=b64 -S execve -F euid=0 -F auid>=1000 -F auid!=unset -k root_cmd

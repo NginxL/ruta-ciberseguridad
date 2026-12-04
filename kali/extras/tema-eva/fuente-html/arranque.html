@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Lienzos de arranque</title>
+<style>
+@font-face { font-family: "Barlow Condensed"; font-weight: 500; src: url("../fuentes/BarlowCondensed-Medium.ttf"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; src: url("../fuentes/BarlowCondensed-SemiBold.ttf"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 700; src: url("../fuentes/BarlowCondensed-Bold.ttf"); }
+@font-face { font-family: "Shippori Mincho B1"; font-weight: 800; src: url("../fuentes/ShipporiMinchoB1-ExtraBold.ttf"); }
+:root { --acento: #ff7a1a; --ambar: #ffb000; --ok: #8dfc7b; --fondo: #0a0907; --panel: #15110c; --texto: #f3e9dc; --tenue: #a39480; --apagado: #6b5d4c; }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: transparent; font-family: "Barlow Condensed", sans-serif; color: var(--texto); }
+.lienzo { display: none; position: absolute; inset: 0; overflow: hidden; }
+.serif { font-family: "Shippori Mincho B1", serif; font-weight: 800; }
+.franja { position: absolute; left: 0; right: 0; background: repeating-linear-gradient(-45deg, var(--acento) 0 14px, var(--fondo) 14px 28px); }
+.fila { height: 36px; width: 700px; display: flex; align-items: center; gap: 16px; font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace; font-size: 19px; }
+.fila .guia { flex-grow: 1; border-bottom: 2px dotted #4a3a28; transform: translateY(4px); }
+.fila .estado { font-weight: 700; width: 122px; text-align: right; }
+.pie { height: 30px; width: 320px; display: flex; align-items: center; justify-content: flex-end; font-size: 21px; font-weight: 600; letter-spacing: .2em; color: var(--tenue); }
+</style>
+</head>
+<body>
+
+<!-- sello reutilizable -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="sello" viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="94" fill="none" stroke="#ff7a1a" stroke-width="4"/>
+      <circle cx="100" cy="100" r="64" fill="none" stroke="#f3e9dc" stroke-width="2"/>
+      <path id="aro" d="M 100,100 m -74,0 a 74,74 0 1,1 148,0 a 74,74 0 1,1 -148,0" fill="none"/>
+      <text font-family="Barlow Condensed" font-weight="600" font-size="15" letter-spacing="3.1" fill="#ff7a1a"><textPath href="#aro">BLUE TEAM · OPERACIONES DEFENSIVAS · KALI LINUX ·</textPath></text>
+      <text x="100" y="131" text-anchor="middle" font-family="Shippori Mincho B1" font-weight="800" font-size="88" fill="#f3e9dc">防</text>
+    </symbol>
+    <pattern id="hex" width="74" height="128" patternUnits="userSpaceOnUse">
+      <path d="M37 0 L74 21.3 L74 64 L37 85.3 L0 64 L0 21.3 Z M37 85.3 L37 128" fill="none" stroke="rgba(255,122,26,.26)" stroke-width="1.2"/>
+      <path d="M0 106.7 L37 128 L74 106.7" fill="none" stroke="rgba(255,122,26,.26)" stroke-width="1.2"/>
+    </pattern>
+    <radialGradient id="vineta" cx="50%" cy="50%" r="75%"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></radialGradient>
+  </defs>
+</svg>
+
+<!-- ============ SELLO SUELTO (transparente, cuadrado) ============ -->
+<div class="lienzo" id="sello-suelto"><svg width="100%" height="100%"><use href="#sello"/></svg></div>
+
+<!-- ============ BASE DE LA ANIMACIÓN (1100x600) ============ -->
+<div class="lienzo" id="base" style="background: var(--fondo)">
+  <div style="position:absolute; left:40px; top:34px; font-size:27px; font-weight:700; letter-spacing:.24em; color:var(--acento)">INICIANDO SISTEMA DE DEFENSA</div>
+  <div class="serif" style="position:absolute; right:40px; top:26px; font-size:36px; color:var(--acento)">起動中</div>
+  <div style="position:absolute; left:40px; right:40px; top:88px; height:1px; background:rgba(255,122,26,.4)"></div>
+  <svg style="position:absolute; left:800px; top:128px" width="250" height="250"><use href="#sello"/></svg>
+  <div class="serif" style="position:absolute; left:40px; bottom:52px; font-size:70px; line-height:1; transform:scaleX(.82); transform-origin:left">BLUE TEAM</div>
+  <div class="franja" style="bottom:0; height:14px"></div>
+</div>
+
+<!-- ============ HOJA DE PIEZAS: 15 filas de 36 px + 7 pies de 30 px ============ -->
+<div class="lienzo" id="hoja"><div id="piezas"></div></div>
+
+<!-- ============ GRUB «CONSOLA DE MANDO» ============ -->
+<div class="lienzo" id="grub2" style="background: var(--fondo)">
+  <svg style="position:absolute; inset:0" width="100%" height="100%"><rect width="100%" height="100%" fill="url(#hex)"/><rect width="100%" height="100%" fill="url(#vineta)"/></svg>
+  <div class="franja" style="top:0; height:34px"></div>
+  <div class="franja" style="bottom:0; height:34px"></div>
+  <div style="position:absolute; left:5%; top:11%; font-size:26px; font-weight:600; letter-spacing:.22em; color:var(--tenue); line-height:1.75">EQUIPO · <span class="equipo">KALI</span><br>NÚCLEO · KALI LINUX<br>MODO · DEFENSA</div>
+  <div style="position:absolute; right:5%; top:9%; text-align:right">
+    <div class="serif" style="font-size:96px; line-height:1; color:var(--acento)">選択</div>
+    <div style="font-size:24px; font-weight:600; letter-spacing:.24em; color:var(--tenue); margin-top:10px">SECUENCIA DE ARRANQUE</div>
+  </div>
+  <svg style="position:absolute; left:5%; bottom:9%" width="210" height="210"><use href="#sello"/></svg>
+  <!-- marco del menú: 25%..75% de ancho, 31%..69% de alto -->
+  <div style="position:absolute; left:25%; top:31%; width:50%; height:38%; border:3px solid var(--acento); background:rgba(21,17,12,.95)">
+    <div style="height:64px; display:flex; align-items:center; justify-content:space-between; padding:0 30px; border-bottom:2px solid rgba(255,122,26,.4); font-size:27px; font-weight:700; letter-spacing:.26em; color:var(--acento)">
+      <span>SELECCIÓN DE SISTEMA</span><span class="serif" style="letter-spacing:0">起動</span>
+    </div>
+  </div>
+  <div style="position:absolute; left:25%; width:50%; top:71%; display:flex; justify-content:space-between; font-size:24px; font-weight:600; letter-spacing:.2em; color:var(--tenue)">
+    <span>↑ ↓ ELEGIR</span><span>E EDITAR</span><span>ENTER ARRANCAR</span>
+  </div>
+</div>
+
+<script>
+  // Nombre del equipo: se pasa en la dirección (?equipo=NOMBRE); por defecto, KALI.
+  var equipo = (new URLSearchParams(location.search).get("equipo") || "KALI").toUpperCase();
+  document.querySelectorAll(".equipo").forEach(function (e) { e.textContent = equipo; });
+  // Piezas de la animación
+  const fases = ["NÚCLEO", "ALMACENAMIENTO", "RED", "SERVICIOS", "ESCRITORIO"];
+  const estados = [["EN ESPERA", "var(--apagado)", "var(--apagado)"], ["EN CURSO", "var(--texto)", "var(--ambar)"], ["LISTO", "var(--texto)", "var(--ok)"]];
+  const cont = document.getElementById("piezas");
+  fases.forEach((nombre, i) => estados.forEach(([txt, colorNombre, colorEstado]) => {
+    const f = document.createElement("div"); f.className = "fila";
+    f.innerHTML = `<span style="color:var(--tenue)">0${i + 1}</span><span style="color:${colorNombre}; width:210px">${nombre}</span><span class="guia"></span><span class="estado" style="color:${colorEstado}">${txt}</span>`;
+    cont.appendChild(f);
+  }));
+  ["FASE 1 DE 5", "FASE 2 DE 5", "FASE 3 DE 5", "FASE 4 DE 5", "FASE 5 DE 5", "SISTEMA EN LÍNEA", "CERRANDO SISTEMA"].forEach((t, i) => {
+    const p = document.createElement("div"); p.className = "pie"; p.textContent = t;
+    if (i === 5) p.style.color = "var(--ok)";
+    cont.appendChild(p);
+  });
+  const id = (location.hash || "#base").slice(1);
+  const el = document.getElementById(id);
+  if (el) el.style.display = "block";
+</script>
+</body>
+</html>

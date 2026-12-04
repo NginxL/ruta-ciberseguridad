@@ -1,0 +1,19 @@
+# Reglas locales de Suricata del toolkit. Complementan las reglas públicas (suricata-update); no las reemplazan.
+# SID: se usa el rango 1000000-1999999, reservado para reglas locales.
+# Probarlas:  blue-team/labs/01-snmp-comunidad-por-defecto/
+
+# 1000001 - SNMP v1/v2c con la comunidad de fábrica. Con «public» cualquiera en la red puede leer
+#           modelo, número de serie, contadores e interfaces de impresoras, switches y antenas.
+alert snmp any any -> $HOME_NET 161 (msg:"BT SNMP consulta con la comunidad por defecto public"; snmp.community; content:"public"; nocase; bsize:6; threshold:type limit, track by_src, count 1, seconds 300; classtype:attempted-recon; sid:1000001; rev:1;)
+
+# 1000002 - Pedido del archivo de mantenimiento de impresoras Brother. Responde sin autenticación con el
+#           número de serie (CVE-2024-51977), del que se deriva la contraseña de fábrica (CVE-2024-51978).
+alert http any any -> $HOME_NET any (msg:"BT Impresora pedido de /etc/mnt_info.csv que expone el numero de serie"; flow:established,to_server; http.uri; content:"/etc/mnt_info.csv"; nocase; reference:cve,2024-51977; classtype:attempted-recon; sid:1000002; rev:1;)
+
+# 1000003 - Un equipo de la red interna abre conexiones a muchos puertos en pocos segundos.
+#           Tus propios relevamientos (bt-puertos) la van a disparar: es lo esperado. Avisá antes de escanear.
+alert tcp $HOME_NET any -> $HOME_NET any (msg:"BT Red interna barrido de puertos desde un equipo de la LAN"; flow:stateless; flags:S,12; threshold:type both, track by_src, count 300, seconds 10; classtype:attempted-recon; sid:1000003; rev:1;)
+
+# 1000004 - Un equipo resuelve los servidores de AnyDesk: tiene el programa instalado y activo.
+#           No es un ataque en sí: sirve para comparar contra el inventario de accesos remotos permitidos.
+alert dns $HOME_NET any -> any any (msg:"BT Acceso remoto consulta DNS de un cliente AnyDesk"; dns.query; content:".net.anydesk.com"; nocase; endswith; threshold:type limit, track by_src, count 1, seconds 3600; classtype:policy-violation; sid:1000004; rev:1;)

@@ -1,0 +1,177 @@
+/* Eva-Comando: "secuencia de activacion".
+   Un panel fijo (base.png) y cinco filas que pasan de EN ESPERA a EN CURSO a LISTO
+   segun el progreso general del arranque. Las fases son decorativas: no reflejan
+   el estado real de cada servicio.
+   La parte de mensajes y contrasena sigue la estructura del tema de Kali. */
+
+FASES = 5;
+MAX_PASSWORD_LENGTH = 16;
+
+X_CENTER = Window.GetX() + Window.GetWidth() / 2;
+Y_CENTER = Window.GetY() + Window.GetHeight() / 2;
+
+status = "normal";
+
+Window.SetBackgroundTopColor(0.039, 0.035, 0.027);
+Window.SetBackgroundBottomColor(0.039, 0.035, 0.027);
+
+/* Escala: el panel mide 1100x600; en pantallas chicas se reduce. */
+escala = 1;
+if (Window.GetWidth() < 1240)
+  escala = Window.GetWidth() / 1240;
+if (Window.GetHeight() < 700 * escala)
+  escala = Window.GetHeight() / 700;
+
+fun cargar (nombre) {
+  imagen = Image(nombre);
+  if (escala != 1)
+    imagen = imagen.Scale(Math.Int(imagen.GetWidth() * escala),
+                          Math.Int(imagen.GetHeight() * escala));
+  return imagen;
+}
+
+/* --------------------------------- Panel --------------------------------- */
+base.image = cargar("base.png");
+base.x = X_CENTER - base.image.GetWidth() / 2;
+base.y = Y_CENTER - base.image.GetHeight() / 2;
+base.sprite = Sprite(base.image);
+base.sprite.SetPosition(base.x, base.y, 1);
+
+/* --------------------------------- Filas --------------------------------- */
+for (i = 0; i < FASES; i++) {
+  fila[i].espera = cargar("fase-" + (i + 1) + "-espera.png");
+  fila[i].curso = cargar("fase-" + (i + 1) + "-curso.png");
+  fila[i].listo = cargar("fase-" + (i + 1) + "-listo.png");
+  fila[i].sprite = Sprite(fila[i].espera);
+  fila[i].sprite.SetPosition(base.x + 40 * escala,
+                             base.y + (120 + i * 46) * escala, 2);
+}
+
+for (i = 0; i < 7; i++)
+  pie[i] = cargar("pie-" + (i + 1) + ".png");
+
+pie_sprite = Sprite(pie[0]);
+pie_sprite.SetPosition(base.x + 740 * escala, base.y + 516 * escala, 2);
+
+fase_actual = -1;
+
+fun mostrarFase (fase) {
+  if (fase == global.fase_actual)
+    return;
+  global.fase_actual = fase;
+
+  for (i = 0; i < FASES; i++) {
+    if (i < fase)
+      fila[i].sprite.SetImage(fila[i].listo);
+    else if (i == fase)
+      fila[i].sprite.SetImage(fila[i].curso);
+    else
+      fila[i].sprite.SetImage(fila[i].espera);
+  }
+
+  if (fase >= FASES)
+    pie_sprite.SetImage(pie[5]);
+  else
+    pie_sprite.SetImage(pie[fase]);
+}
+
+fun bootProgressCallback (duration, progress) {
+  if (global.status != "normal")
+    return;
+
+  fase = Math.Int(progress * FASES);
+  if (fase < 0)
+    fase = 0;
+  if (progress >= 0.97)
+    fase = FASES;
+  if (fase > FASES)
+    fase = FASES;
+  mostrarFase(fase);
+}
+
+if (Plymouth.GetMode() == "boot") {
+  mostrarFase(0);
+  Plymouth.SetBootProgressFunction(bootProgressCallback);
+} else {
+  /* Apagado o reinicio: todas las filas en espera y el pie de cierre. */
+  pie_sprite.SetImage(pie[6]);
+}
+
+/* -------------------------------- Mensajes ------------------------------- */
+fun displayMessageCallback (text) {
+  prompt.image = Image.Text(text, 0.95, 0.91, 0.86);
+  prompt.sprite = Sprite(prompt.image);
+  prompt.sprite.SetPosition(
+    X_CENTER - prompt.image.GetWidth() / 2,
+    base.y + base.image.GetHeight() + 64,
+    10000
+  );
+  global.prompt = prompt;
+}
+
+Plymouth.SetMessageFunction(displayMessageCallback);
+
+/* --------------------------- Dialogo de clave ---------------------------- */
+fun passwordDialogSetup () {
+  passwordDot.image = Image("clave-punto.png");
+  passwordField.image = Image("clave-campo.png");
+  passwordField.sprite = Sprite(passwordField.image);
+  passwordField.y = base.y + base.image.GetHeight() + 20;
+  passwordField.x = X_CENTER - passwordField.image.GetWidth() / 2;
+  passwordField.z = 20;
+  passwordField.sprite.SetX(passwordField.x);
+  passwordField.sprite.SetY(passwordField.y);
+  passwordField.sprite.SetZ(passwordField.z);
+  global.passwordField = passwordField;
+  global.passwordDot = passwordDot;
+}
+
+fun setPasswordDialogOpacity (opacity) {
+  passwordField.sprite.SetOpacity(opacity);
+
+  for (i = 0; passwordField.bullets[i]; i++)
+    passwordField.bullets[i].sprite.SetOpacity(opacity);
+}
+
+fun passwordDialogCallback (prompt, bullets) {
+  global.status = "password";
+
+  if (!global.passwordField)
+    passwordDialogSetup();
+  else
+    setPasswordDialogOpacity(1);
+
+  displayMessageCallback(prompt);
+
+  bulletWidth = passwordDot.image.GetWidth();
+
+  for (i = 0;
+      passwordField.bullets[i] || i < bullets && i < MAX_PASSWORD_LENGTH;
+      i++) {
+    if (!passwordField.bullets[i]) {
+      passwordField.bullets[i].sprite = Sprite(passwordDot.image);
+      passwordField.bullets[i].sprite.SetX(passwordField.x
+          + i * bulletWidth + 7);
+      passwordField.bullets[i].sprite.SetY(passwordField.y);
+      passwordField.bullets[i].sprite.SetZ(passwordField.z + 1);
+    }
+
+    if (i < bullets)
+      passwordField.bullets[i].sprite.SetOpacity(1);
+    else
+      passwordField.bullets[i].sprite.SetOpacity(0);
+  }
+}
+
+Plymouth.SetDisplayPasswordFunction(passwordDialogCallback);
+
+fun displayNormalCallback () {
+  global.status = "normal";
+  if (global.passwordField)
+    setPasswordDialogOpacity(0);
+  if (global.prompt)
+    prompt.sprite.SetOpacity(0);
+}
+
+Plymouth.SetDisplayNormalFunction(displayNormalCallback);
+Plymouth.SetQuitFunction(displayNormalCallback);

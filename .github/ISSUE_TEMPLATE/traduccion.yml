@@ -1,0 +1,23 @@
+name: Traducción
+description: Traducir un documento a otro idioma, o corregir una traducción
+labels: [traducción]
+body:
+  - type: input
+    id: archivo
+    attributes:
+      label: Qué archivo
+      placeholder: README.md, AVISO-LEGAL.md, ...
+    validations:
+      required: true
+  - type: input
+    id: idioma
+    attributes:
+      label: A qué idioma
+    validations:
+      required: true
+  - type: checkboxes
+    id: yo
+    attributes:
+      label: ¿La querés hacer vos?
+      options:
+        - label: Sí, la tomo
