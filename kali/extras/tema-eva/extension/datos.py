@@ -12,6 +12,7 @@ Probar a mano:  python3 datos.py | python3 -m json.tool
 import json
 import os
 import re
+import stat
 import subprocess
 import time
 from pathlib import Path
@@ -131,6 +132,27 @@ def actualizaciones():
     return n
 
 
+def _leer_corto(ruta, maximo=512):
+    """Primeros bytes de un archivo común, como texto; None si no se puede.
+
+    Lo que hay dentro de una carpeta ajena no es de confianza: se rechaza todo lo que
+    no sea un archivo común (una tubería dejaría esto esperando para siempre; un enlace
+    a un dispositivo, leyendo sin fin) y se lee un tope fijo de bytes.
+    """
+    try:
+        fd = os.open(ruta, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC)
+    except OSError:
+        return None
+    try:
+        if not stat.S_ISREG(os.fstat(fd).st_mode):
+            return None
+        return os.read(fd, maximo).decode("utf-8", errors="replace")
+    except OSError:
+        return None
+    finally:
+        os.close(fd)
+
+
 def rama_de(d):
     """Rama actual de un repositorio, leída de .git/HEAD.
 
@@ -139,19 +161,24 @@ def rama_de(d):
     programas que git ejecuta al consultar el estado (core.fsmonitor, filtros).
     Leer un archivo de texto no ejecuta nada.
     """
+    git = d / ".git"
     try:
-        git = d / ".git"
-        if git.is_file():   # árbol de trabajo o submódulo: «gitdir: <ruta>»
-            texto = git.read_text(encoding="utf-8", errors="replace").strip()
-            if not texto.startswith("gitdir:"):
-                return "?"
-            git = (d / texto[len("gitdir:"):].strip()).resolve()
-        cabeza = (git / "HEAD").read_text(encoding="utf-8", errors="replace").strip()
+        modo = os.lstat(git).st_mode
     except OSError:
         return "?"
+    if stat.S_ISREG(modo):   # árbol de trabajo o submódulo: «gitdir: <ruta>»
+        texto = (_leer_corto(git) or "").strip()
+        if not texto.startswith("gitdir:"):
+            return "?"
+        git = d / texto[len("gitdir:"):].split("\n", 1)[0].strip()
+    elif not stat.S_ISDIR(modo):
+        return "?"
+    cabeza = (_leer_corto(git / "HEAD") or "").strip()
     if cabeza.startswith("ref:"):
-        return cabeza.rsplit("/", 1)[-1][:40] or "?"
-    return cabeza[:7] or "?"   # HEAD suelto: el inicio del commit
+        cabeza = cabeza.split("\n", 1)[0].rsplit("/", 1)[-1][:40]
+    else:
+        cabeza = cabeza[:7]   # HEAD suelto: el inicio del commit
+    return "".join(c for c in cabeza if c.isprintable()) or "?"
 
 
 def proyectos(maximo=5):
